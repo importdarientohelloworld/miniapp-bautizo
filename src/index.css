@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Lato", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-alabaster: #FDFBF7;
+  --color-pure: #FFFFFF;
+  --color-champagne: #F4EDE0;
+  --color-gold-light: #D8C292;
+  --color-gold: #B8924A;
+  --color-gold-dark: #8F6D2E;
+  --color-stone-ink: #3A352F;
+  --color-stone-muted: #6E655A;
+}
+
+@layer base {
+  html {
+    background-color: #FDFBF7;
+    color: #3A352F;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #FDFBF7;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(216, 194, 146, 0.14) 0%, rgba(253, 251, 247, 0) 58%),
+      radial-gradient(circle at 50% 100%, rgba(216, 194, 146, 0.1) 0%, rgba(253, 251, 247, 0) 48%);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Sacred Card Surface */
+.sacred-card {
+  background-color: #FFFFFF;
+  border: 1px solid #D8C292;
+  box-shadow:
+    0 12px 34px -18px rgba(143, 109, 46, 0.22),
+    0 2px 6px -2px rgba(58, 53, 47, 0.04);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(216, 194, 146, 0) 0%, rgba(184, 146, 74, 0.72) 50%, rgba(216, 194, 146, 0) 100%);
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes envelopeFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985) translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes softPulseGold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(184, 146, 74, 0.26);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(184, 146, 74, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in-up-delay-1 {
+  animation: fadeInUp 0.7s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in-up-delay-2 {
+  animation: fadeInUp 0.7s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in-up-delay-3 {
+  animation: fadeInUp 0.7s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-envelope-out {
+  animation: envelopeFadeOut 0.52s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.8s ease-in-out infinite;
+}
+
+.animate-soft-pulse-gold {
+  animation: softPulseGold 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in-up,
+  .animate-fade-in-up-delay-1,
+  .animate-fade-in-up-delay-2,
+  .animate-fade-in-up-delay-3,
+  .animate-envelope-out,
+  .animate-gentle-float,
+  .animate-soft-pulse-gold {
+    animation: none !important;
+  }
+}
